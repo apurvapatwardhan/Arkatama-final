@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Works - Arkatama</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+        }
+
+        .works-page-container {
+            /* Removed flex layout in favor of absolute positioning inside */
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Global Box Sizing for this page to prevent border issues */
+        .works-page-container * {
+            box-sizing: border-box;
+        }
+
+        /* LEFT COLUMN (Works Block) - Absolute Bottom Left */
+        .left-column {
+            display: none;
+            /* Removed wrapper, targeting block directly */
+        }
+
+        .works-title-block {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            width: 25%;
+            height: 200px;
+            /* Reverted height */
+            background-color: rgba(150, 150, 150, 0.4);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 5px;
+            /* Very close to right border */
+            z-index: 10;
+        }
+
+        .works-title-block h1 {
+            writing-mode: horizontal-tb;
+            transform: rotate(-90deg);
+            color: #fff;
+            font-size: 1.5rem;
+            /* Reduced Size */
+            margin: 0;
+            letter-spacing: 5px;
+            /* Reduced Spacing */
+            font-weight: 300;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        /* ACCORDION CONTAINER - Absolute Bottom Right-ish */
+        .accordion-container {
+            position: absolute;
+            bottom: 50px;
+            /* Moved up from 0 to align with title block */
+            left: 25%;
+            /* Start right after sidebar (25%) */
+            width: 74%;
+            /* Occupy remaining width (leaving 1% right margin) */
+            height: 85%;
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            /* Add GAP between strips */
+            background: transparent;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-left: 15px;
+            /* Gap from sidebar */
+        }
+
+        /* INDIVIDUAL PANELS - Vertical Strips */
+        .accordion-panel {
+            flex: 1;
+            /* Equal width fixed */
+            position: relative;
+            border-right: none;
+            /* Removed border, using gap instead */
+            transition: outline 0.3s;
+            /* No width change on hover */
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            /* Align content to bottom */
+            justify-content: center;
+            /* Center horizontally */
+            text-decoration: none;
+            cursor: pointer;
+            background-color: rgba(10, 10, 10, 0.3);
+        }
+
+        /* The Saffron Line - At Bottom */
+        .panel-accent-line {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            /* Complete strip */
+            height: 3px;
+            background-color: var(--color-accent-orange, #FF6600);
+            z-index: 5;
+            transition: width 0.4s;
+        }
+
+        /* The Image Revealer - Curtain Effect (Downwards) */
+        .panel-image-revealer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+
+            /* Hidden initially (Clipped at top) */
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            transition: clip-path 1.2s cubic-bezier(0.19, 1, 0.22, 1), opacity 1s;
+            opacity: 0.9;
+        }
+
+        .panel-image-revealer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hover State */
+        .accordion-panel:hover {
+            /* No Flex Change - Fixed Width */
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .accordion-panel:hover .panel-image-revealer {
+            /* Open Downwards */
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Commercial Panel Specific: Dual Images on Hover in Top 60% */
+        .commercial-panel:hover .panel-image-revealer {
+            clip-path: polygon(0 0, 100% 0, 100% 60%, 0 60%);
+            /* Limit reveal to top 60% */
+        }
+
+        .commercial-panel .panel-image-revealer {
+            background-image:
+                url('https://framerusercontent.com/images/qb6PJQFXSjUdJ8I9KB7FRyfGo.png?scale-down-to=512&width=2560&height=1440'),
+                /* Top Image */
+                url('https://framerusercontent.com/images/cOsKn24ySsZCyZiLE1U7xCyIHs.png?scale-down-to=512&width=2560&height=1440');
+            /* Bottom Image */
+
+            /* Sizing: Each takes 29% height (Total 58% + gap) */
+            background-size: 100% 29%, 100% 29%;
+
+            /* Positioning:
+               Image 1: Top (0%)
+               Image 2: 44% (Calculated for ~31% start pos)
+            */
+            background-position: center top, center 44%;
+            background-repeat: no-repeat;
+        }
+
+        /* Commercial, Cultural, Residential, Landscape, Exterior & Bespoke Common overrides */
+        .commercial-panel:hover .panel-content,
+        .cultural-panel:hover .panel-content,
+        .residential-panel:hover .panel-content,
+        .landscape-panel:hover .panel-content,
+        .exterior-panel:hover .panel-content,
+        .bespoke-panel:hover .panel-content {
+            opacity: 1;
+        }
+
+        .commercial-panel:hover,
+        .cultural-panel:hover,
+        .residential-panel:hover,
+        .landscape-panel:hover,
+        .exterior-panel:hover,
+        .bespoke-panel:hover {
+            background-color: rgba(10, 10, 10, 0.3) !important;
+        }
+
+        /* Exterior Panel Specific: Dual Images */
+        .exterior-panel:hover .panel-image-revealer {
+            clip-path: polygon(0 0, 100% 0, 100% 60%, 0 60%);
+        }
+
+        .exterior-panel .panel-image-revealer {
+            background-image:
+                url('https://framerusercontent.com/images/4cUw90GnxXxgosBhjTWAIl0RGqs.png?scale-down-to=512&width=2560&height=1440'),
+                /* Top Image */
+                url('https://framerusercontent.com/images/zollc7NCJd8IzTiFGNG7sGrpJc.png?scale-down-to=512&width=2560&height=1440');
+            /* Bottom Image */
+
+            background-size: 100% 29%, 100% 29%;
+            background-position: center top, center 44%;
+            background-repeat: no-repeat;
+        }
+
+        /* Landscape Panel Specific: Dual Images */
+        .landscape-panel:hover .panel-image-revealer {
+            clip-path: polygon(0 0, 100% 0, 100% 60%, 0 60%);
+        }
+
+        .landscape-panel .panel-image-revealer {
+            background-image:
+                url('https://framerusercontent.com/images/xWdfC9SbTs5EM9XLn5OAkA1Heyw.png?scale-down-to=512&width=2560&height=1440'),
+                /* Top Image */
+                url('https://framerusercontent.com/images/2jwySTD50rZwfz5a3uTZRArxig.png?scale-down-to=512&width=2560&height=1440');
+            /* Bottom Image */
+
+            background-size: 100% 29%, 100% 29%;
+            background-position: center top, center 44%;
+            background-repeat: no-repeat;
+        }
+
+        /* Residential Panel Specific: Dual Images */
+        .residential-panel:hover .panel-image-revealer {
+            clip-path: polygon(0 0, 100% 0, 100% 60%, 0 60%);
+        }
+
+        .residential-panel .panel-image-revealer {
+            background-image:
+                url('https://framerusercontent.com/images/ozu01xiklVLPotdL474gJiMjE.jpeg?scale-down-to=512&width=1306&height=980'),
+                /* Top Image */
+                url('https://framerusercontent.com/images/Vlrfj3GmZVnWZzBrS47Awd9ujA.jpeg?scale-down-to=512&width=1140&height=982');
+            /* Bottom Image */
+
+            background-size: 100% 29%, 100% 29%;
+            background-position: center top, center 44%;
+            background-repeat: no-repeat;
+        }
+
+        /* Bespoke Panel Specific: Single Image */
+        .bespoke-panel:hover .panel-image-revealer {
+            clip-path: polygon(0 0, 100% 0, 100% 60%, 0 60%);
+        }
+
+        .bespoke-panel .panel-image-revealer {
+            background-image: url('https://framerusercontent.com/images/G3DumCviMuLmGEgCHKPLpV9d0Bs.png?scale-down-to=512&width=2560&height=1440');
+
+            /* Cover the top 60% area (using 100% width, 60% height to match others strictness, or cover) */
+            /* Let's use 100% 60% to be consistent with "filling the reveal area" */
+            background-size: 100% 60%;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+
+        /* Cultural Panel Specific: Dual Images */
+        .cultural-panel:hover .panel-image-revealer {
+            clip-path: polygon(0 0, 100% 0, 100% 60%, 0 60%);
+        }
+
+        .cultural-panel .panel-image-revealer {
+            background-image:
+                url('https://framerusercontent.com/images/xTf8znv3qz5cOWcp0Ur3VbVo.png?scale-down-to=512&width=2560&height=1440'),
+                /* Top Image */
+                url('https://framerusercontent.com/images/98Cbfdye9oCCxlql8uVDPIZtCs.png?scale-down-to=512&width=2560&height=1440');
+            /* Bottom Image */
+
+            background-size: 100% 29%, 100% 29%;
+            background-position: center top, center 44%;
+            background-repeat: no-repeat;
+        }
+
+        /* Text Content - Vertical */
+        .panel-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            padding-bottom: 50px;
+            /* Space for line */
+            width: 100%;
+            transition: opacity 0.5s;
+        }
+
+        /* KEEP TEXT VISIBLE on hover */
+        .accordion-panel:hover .panel-content {
+            opacity: 1;
+        }
+
+        .panel-title {
+            /* Position relative to facilitate left/right movement if needed,
+               but Flexbox centers it. To animate "center to left", we can use transform or margin.
+               Let's use a specific transform transition strictly for position.
+            */
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            color: #ccc;
+            font-size: 1.5em;
+            /* Base size */
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            white-space: nowrap;
+
+            /* Transition properties */
+            transition: font-size 0.4s ease, transform 0.4s ease, margin 0.4s ease;
+
+            /* Initial State: Centered (via Flex parent) */
+            /* To move left in a vertical-rl rotated context, we likely need to translate UP/DOWN relative to screen X?
+               Wait, vertical-rl interacts with Align-Items.
+               Let's try a workaround: Position Absolute inside the relative panel-content.
+            */
+            position: absolute;
+            bottom: 40px;
+            /* Above line */
+            left: 50%;
+            transform: translateX(-50%) rotate(180deg);
+            transform-origin: center;
+        }
+
+        /* KEEP TEXT VISIBLE on hover */
+        .accordion-panel:hover .panel-content {
+            opacity: 1;
+        }
+
+        /* HOVER STATE */
+        .accordion-panel:hover .panel-title {
+            font-size: 1.1em;
+            /* Reduce size */
+            color: #fff;
+
+            /* Move to Left */
+            left: 10px;
+            /* Padding from left */
+            transform: translateX(0) rotate(180deg);
+            /* Remove centering offset */
+        }
+
+        .accordion-panel:hover .panel-accent-line {
+            width: 40px;
+            /* Small strip */
+            /* Left aligned by default since left:0 */
+        }
+
+
+
+        @media (max-width: 900px) {
+            .works-page-container {
+                overflow-y: auto;
+                /* Enable scrolling */
+                height: auto;
+            }
+
+            .works-title-block {
+                position: relative;
+                width: 100%;
+                height: 100px;
+                bottom: auto;
+                left: auto;
+                padding-right: 0;
+                justify-content: center;
+                background-color: rgba(0, 0, 0, 0.8);
+            }
+
+            .works-title-block h1 {
+                transform: none;
+                writing-mode: horizontal-tb;
+                font-size: 2em;
+            }
+
+            .accordion-container {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                width: 100%;
+                height: auto;
+                flex-direction: column;
+                /* Stack vertically */
+                border-bottom: none;
+                padding-left: 0;
+                gap: 0;
+            }
+
+            .accordion-panel {
+                width: 100%;
+                height: 300px;
+                /* Fixed height for mobile item */
+                flex: none;
+                /* Disable flex growth/shrink logic */
+                border-left: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .panel-content {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 20px;
+                height: 60px;
+                /* Label strip height */
+                position: absolute;
+                bottom: 0;
+                width: 100%;
+                background: rgba(0, 0, 0, 0.5);
+            }
+
+            .panel-title {
+                position: static;
+                transform: none;
+                writing-mode: horizontal-tb;
+                font-size: 1.2em;
+            }
+
+
+
+            .panel-content {
+                flex-direction: row;
+                justify-content: flex-start;
+                padding-left: 20px;
+                align-items: center;
+                padding-bottom: 0;
+            }
+
+            .panel-title {
+                writing-mode: horizontal-tb;
+                transform: none;
+            }
+
+            .panel-accent-line {
+                width: 4px;
+                height: 100%;
+                bottom: auto;
+                top: 0;
+                left: 0;
+                transform: none;
+            }
+
+            .accordion-panel:hover .panel-content {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="back-nav">
+        <a href="index.html">← HOME</a>
+    </div>
+
+    <div class="works-page-container">
+        <!-- Works Title Block (Absolute) -->
+        <div class="works-title-block">
+            <h1>WORKS</h1>
+        </div>
+
+        <!-- RIGHT COLUMN: Strips (Absolute) -->
+        <div class="accordion-container">
+
+            <!-- Commercial -->
+            <a href="commercial.html" class="accordion-panel commercial-panel">
+                <div class="panel-image-revealer"></div>
+                <div class="panel-content">
+                    <span class="panel-title">COMMERCIAL</span>
+                </div>
+                <!-- Saffron Line -->
+                <div class="panel-accent-line"></div>
+            </a>
+
+            <!-- Residential -->
+            <a href="residential.html" class="accordion-panel residential-panel">
+                <div class="panel-image-revealer"></div>
+                <div class="panel-content">
+                    <span class="panel-title">RESIDENTIAL</span>
+                </div>
+                <div class="panel-accent-line"></div>
+            </a>
+
+            <!-- Cultural -->
+            <a href="cultural.html" class="accordion-panel cultural-panel">
+                <div class="panel-image-revealer"></div>
+                <div class="panel-content">
+                    <span class="panel-title">CULTURAL</span>
+                </div>
+                <div class="panel-accent-line"></div>
+            </a>
+
+            <!-- Landscape -->
+            <a href="landscape.html" class="accordion-panel landscape-panel">
+                <div class="panel-image-revealer"></div>
+                <div class="panel-content">
+                    <span class="panel-title">LANDSCAPE</span>
+                </div>
+                <div class="panel-accent-line"></div>
+            </a>
+
+            <!-- Exterior -->
+            <a href="exterior.html" class="accordion-panel exterior-panel">
+                <div class="panel-image-revealer"></div>
+                <div class="panel-content">
+                    <span class="panel-title">EXTERIOR</span>
+                </div>
+                <div class="panel-accent-line"></div>
+            </a>
+
+            <!-- Bespoke -->
+            <a href="bespoke.html" class="accordion-panel bespoke-panel">
+                <div class="panel-image-revealer"></div>
+                <div class="panel-content">
+                    <span class="panel-title">BESPOKE</span>
+                </div>
+                <div class="panel-accent-line"></div>
+            </a>
+        </div>
+    </div>
+
+    <div id="custom-cursor"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

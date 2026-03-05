@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural - Arkatama</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #000;
+            background-image: url('background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 0;
+            overflow: hidden;
+            /* Main page no scroll, Grid scrolls */
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+        }
+
+        .commercial-page-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+        }
+
+        /* LEFT SIDEBAR (Similar to Works Page) */
+        .left-sidebar {
+            width: 40%;
+            /* Increased from 25% to 40% */
+            height: 100%;
+            position: relative;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .title-block {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background-color: rgba(150, 150, 150, 0.4);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .title-block h1 {
+            margin: 0;
+            font-size: 3vw;
+            letter-spacing: 10px;
+            font-weight: 300;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        /* RIGHT GRID */
+        .right-grid {
+            position: absolute;
+            bottom: 50px;
+            /* Aligned with title block */
+            left: 40%;
+            /* Starts after sidebar */
+            width: 60%;
+            height: auto;
+            /* Expand based on content */
+            max-height: 80vh;
+            /* Prevent overflow upwards if needed */
+
+            padding: 0 30px;
+            /* Side padding only */
+            box-sizing: border-box;
+
+            /* Flex Row for side-by-side bottom aligned */
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            /* Align images to bottom */
+            justify-content: center;
+            /* Horizontal Center */
+            flex-wrap: wrap;
+            gap: 20px;
+
+            /* Hide scrollbar */
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .right-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .project-link {
+            width: 48%;
+            /* Max width for side-by-side */
+            height: 60vh;
+            /* Fixed tall height */
+            display: block;
+            /* Important for anchor */
+            border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            /* Animation on the wrapper */
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            position: relative;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Fill the area */
+            display: block;
+            border-radius: 2px;
+        }
+
+        /* Direct image sibling needs same sizing */
+        .right-grid>.project-image {
+            width: 48%;
+            height: 60vh;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Delay for the wrapper */
+        .project-link:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        /* Delay for the direct image */
+        .right-grid>.project-image:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+
+
+        @media (max-width: 900px) {
+            .commercial-page-container {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .left-sidebar {
+                width: 100%;
+                height: 150px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                position: relative;
+            }
+
+            .title-block {
+                height: 100px;
+                bottom: 0;
+            }
+
+            .right-grid {
+                width: 100%;
+                height: auto;
+                min-height: calc(100vh - 150px);
+                padding: 20px;
+                position: relative;
+                bottom: auto;
+                left: auto;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                overflow-y: visible;
+            }
+
+            .project-link,
+            .project-image,
+            .right-grid>.project-image {
+                width: 100%;
+                height: 40vh;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="back-nav">
+        <a href="works.html">← WORKS</a>
+    </div>
+
+    <div class="commercial-page-container">
+        <!-- LEFT SIDEBAR -->
+        <div class="left-sidebar">
+            <div class="title-block">
+                <h1>CULTURAL</h1>
+            </div>
+        </div>
+
+        <!-- RIGHT GRID -->
+        <div class="right-grid">
+            <!-- Image 1 -->
+            <a href="project-temple.html" class="project-link">
+                <img class="project-image"
+                    src="https://framerusercontent.com/images/xTf8znv3qz5cOWcp0Ur3VbVo.png?width=2560&height=1440"
+                    alt="Cultural Project 1">
+            </a>
+
+            <!-- Image 2 -->
+            <a href="project-kailashgiri.html" class="project-link">
+                <img class="project-image"
+                    src="https://framerusercontent.com/images/98Cbfdye9oCCxlql8uVDPIZtCs.png?width=2560&height=1440"
+                    alt="Cultural Project 2">
+            </a>
+        </div>
+    </div>
+
+    <div id="custom-cursor"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lighting Design Proposal for SEWRI-SOBHA - Arkatama</title>
+    <link rel="stylesheet" href="style.css?v=3"> <!-- Cache bust -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* INLINED STYLES TO ENSURE UPDATE APPLIES */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body.project-detail-body {
+            background-color: #111;
+            background-color: var(--color-dark-bg, #111);
+            overflow-y: auto;
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .project-detail-container {
+            display: flex;
+            min-height: 100vh;
+            padding: 100px 50px 50px 90px;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* Top Logo Styles */
+        .project-top-logo {
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            /* Increased spacing */
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .project-top-logo span {
+            color: #FF6600;
+            /* Hardcoded Orange */
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.9em;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logo-box {
+            width: 25px;
+            height: 25px;
+            background-color: #fff;
+            opacity: 0.8;
+        }
+
+        /* Sidebar Label - Static Column */
+        .project-sidebar-label {
+            position: relative;
+            /* In flow */
+            width: 50px;
+            /* Width of the column */
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+            /* Brighter White */
+            /* Height auto stretches in flex container */
+            flex-shrink: 0;
+        }
+
+        .project-sidebar-label span {
+            display: block;
+            transform: rotate(-90deg);
+            transform-origin: left top;
+            white-space: nowrap;
+            position: sticky;
+            /* Keep label visible while scrolling? Or just absolute at top */
+            top: 100px;
+            left: 40px;
+            /* ALIGNMENT FIX */
+            font-size: 0.9em;
+            letter-spacing: 5px;
+            color: #666;
+            text-transform: uppercase;
+            margin-top: 20px;
+            /* Offset from top */
+        }
+
+        /* Main Content Wrapper */
+        .project-content-wrapper {
+            flex: 1;
+            /* margin-left handled by gap or manual margin */
+            margin-left: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            /* Top align */
+            max-width: 85vw;
+            width: 100%;
+            margin-right: auto;
+        }
+
+        /* Header Row */
+        .project-header-row {
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+            align-items: end;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            gap: 40px;
+        }
+
+        /* .project-title-col { } Removed empty rule */
+
+        .project-title-large {
+            font-size: clamp(2.5rem, 4vw, 5rem);
+            /* Kept reduced size */
+            line-height: 0.9;
+            color: #e0e0e0;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .project-title-large .highlight-orange {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Metadata */
+        .project-meta-col {
+            /* Grid Item */
+            display: flex;
+            gap: 50px;
+            padding-bottom: 10px;
+            justify-content: space-between;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            border-left: 3px solid #FF6600;
+            padding-left: 15px;
+        }
+
+        .meta-label {
+            font-size: 0.7em;
+            color: #FF6600;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            font-size: 0.9em;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Split Layout */
+        .project-split-layout {
+            display: grid;
+            grid-template-columns: 0.7fr 1.3fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .project-description-col {
+            flex: 0.7;
+            background-color: rgba(255, 255, 255, 0.15);
+            /* Gray Card */
+            padding: 40px;
+            color: #ddd;
+            font-size: 0.85em;
+            line-height: 1.6;
+            text-align: justify;
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-description-col p {
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .project-visual-col {
+            flex: 1.3;
+            position: relative;
+        }
+
+        .project-visual-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* MOBILE RESPONSIVE (< 900px) */
+        @media (max-width: 900px) {
+            .project-detail-container {
+                padding: 80px 30px;
+            }
+
+            .project-header-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 30px;
+            }
+
+            .project-title-large {
+                font-size: 3rem;
+            }
+
+            .project-split-layout {
+                flex-direction: column;
+            }
+
+            .project-visual-col {
+                width: 100%;
+                height: 40vh;
+            }
+
+            .project-description-col {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 30px;
+            }
+
+            .project-sidebar-label {
+                display: none;
+            }
+
+            .project-content-wrapper {
+                margin-left: 0;
+                max-width: 100%;
+            }
+        }
+    </style>
+
+
+<body class="project-detail-body">
+
+    <div class="back-nav">
+        <a href="exterior.html">← BACK</a>
+    </div>
+
+    <div class="project-detail-container">
+        <!-- Vertical Sidebar Label -->
+        <div class="project-sidebar-label">
+            <span
+                style="left: 45px; transform-origin: left top; transform: rotate(-90deg) translateX(-100%);">EXTERIOR</span>
+        </div>
+
+        <div class="project-content-wrapper">
+            <!-- Header Section -->
+            <div class="project-header-row">
+                <div class="project-title-col">
+                    <h1 class="project-title-large"><span class="highlight-orange">SEWRI-SOBHA, MUMBAI</span></h1>
+                </div>
+                <div class="project-meta-col">
+                    <div class="meta-item">
+                        <span class="meta-label">CLIENT</span>
+                        <span class="meta-value">SOBHA BUILDERS</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">LOCATION</span>
+                        <span class="meta-value">MUMBAI, INDIA</span>
+                    </div>
+                    <!-- Optional Year if needed -->
+                    <div class="meta-item">
+                        <span class="meta-label">YEAR</span>
+                        <span class="meta-value">2025</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Split Section -->
+            <div class="project-split-layout">
+                <div class="project-description-col">
+                    <p>THE EXTERIOR LIGHTING STRATEGY FOR SEWRI, A HIGH-RISE RESIDENTIAL TOWER BY SOBHA BUILDERS, IS
+                        METICULOUSLY DEVELOPED TO COMPLEMENT THE BUILDING’S MINIMAL AND GEOMETRIC ARCHITECTURAL
+                        LANGUAGE. COMMISSIONED WITH THE INTENT TO CREATE A STRIKING YET REFINED NIGHTTIME IDENTITY, THE
+                        DESIGN EXPLORES A SERIES OF LINEAR LIGHTING ITERATIONS, AIMING FOR FULL INTEGRATION WITH THE
+                        ARCHITECTURAL ENVELOPE.</p>
+                    <p>WORKING CLOSELY WITH THE FAÇADE DESIGN TEAM, A SYSTEM OF STAGGERED, DIFFUSED LINEAR PROFILES WAS
+                        CONCEIVED—SUBTLY EMBEDDED INTO ARCHITECTURAL PROVISIONS ACROSS VARIOUS LEVELS OF THE TOWER.
+                        THESE HIGH-PERFORMANCE FIXTURES OFFER A SEAMLESS APPEARANCE BY DAY, WHILE DELIVERING DYNAMIC
+                        LIGHTING TEMPERATURES BY NIGHT TO ANIMATE THE STRUCTURE WITH A CALM, SHIFTING VISUAL RHYTHM.</p>
+                    <p>THE RESULTING SCHEME ACCENTUATES THE VERTICAL GEOMETRY AND TIERED MASSING OF THE SKYSCRAPER
+                        WITHOUT OVERPOWERING THE ARCHITECTURE. THIS MINIMAL YET EXPRESSIVE APPROACH ENSURES THAT SEWRI
+                        STANDS AS A SOPHISTICATED LANDMARK, HARMONIZING LIGHT AND FORM THROUGH A RESTRAINED AND
+                        PRECISELY EXECUTED FACADE LIGHTING SOLUTION.</p>
+                </div>
+                <div class="project-visual-col">
+                    <!-- Using provided Framer image URL for Project 1 -->
+                    <img src="https://framerusercontent.com/images/4cUw90GnxXxgosBhjTWAIl0RGqs.png?width=2560&height=1440"
+                        alt="Sewri-Sobha Lighting Design Proposal">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="custom-cursor"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>

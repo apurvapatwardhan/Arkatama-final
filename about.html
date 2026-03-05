@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Arkatama</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            background-color: #000;
+            background-image: url('background.jpg');
+            /* Consistent BG */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+
+            /* Enable scrolling for this page */
+            overflow-y: auto !important;
+            overflow-x: hidden;
+            height: auto !important;
+        }
+
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 40px 60px 40px;
+        }
+
+        /* HEADER */
+        .page-header {
+            margin-bottom: 80px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+            position: absolute;
+        }
+
+        .page-title {
+            font-size: 3em;
+            color: var(--color-accent-orange, #FF6600);
+            margin: auto;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        /* MISSION & VISION */
+        .section-block {
+            margin-bottom: 100px;
+        }
+
+        .section-label {
+            font-size: 0.8em;
+            letter-spacing: 3px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .text-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .text-content p {
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        /* STRENGTHS */
+        .strengths-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .strength-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 2px;
+            transition: transform 0.3s;
+        }
+
+        .strength-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .strength-card h3 {
+            color: var(--color-accent-orange, #FF6600);
+            font-size: 1em;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .strength-card p {
+            color: #aaa;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        /* FOUNDERS - Side by Side custom layout */
+        .founders-section {
+            display: flex;
+            gap: 60px;
+            /* More gap to accommodate the overlap */
+            margin-bottom: 100px;
+            padding-left: 40px;
+            /* Safety padding for left-most overlap */
+        }
+
+        .founder-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Image Container: Reduced width, aligned RIGHT */
+        .founder-image-container {
+            position: relative;
+            width: 85%;
+            /* Make space on left */
+            margin-left: auto;
+            /* Push to right */
+            height: 700px;
+            margin-bottom: 30px;
+            overflow: visible;
+            /* Allow box to hang out! */
+        }
+
+        .founder-image-clipper {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .founder-image {
+            width: 100%;
+            height: 100%;
+            background-color: #222;
+            background-size: cover;
+            background-position: top center;
+            transition: transform 0.7s ease;
+            /* Needs a wrapper to clip image but let box float? 
+               Actually, if we want box to hang out, overflow: visible is needed on container.
+               But we want image transform to clip? 
+               Solution: Put image in an inner clipper.
+            */
+        }
+
+        .founder-image-container:hover .founder-image {
+            transform: scale(1.03);
+        }
+
+        .founder-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+            pointer-events: none;
+        }
+
+        /* IDENTITY BOX - Hanging Left */
+        .founder-identity-box {
+            position: absolute;
+            bottom: 40px;
+            left: -50px;
+            /* HANG OUT TO LEFT */
+            width: auto;
+            min-width: 300px;
+            max-width: 90%;
+
+            background: rgba(0, 0, 0, 0.6);
+            /* Increased Transparency */
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 4px solid #FF6600;
+            /* Orange accent on LEFT */
+
+            text-align: left;
+            /* Left align text */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            z-index: 5;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .founder-name {
+            font-size: 2em;
+            color: var(--color-accent-orange, #FF6600);
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .founder-role {
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .founder-creds {
+            font-size: 0.7em;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        /* BIO - Below Image, Aligned with Image */
+        .founder-bio {
+            color: #ccc;
+            font-size: 0.95em;
+            line-height: 1.7;
+            text-align: justify;
+            width: 85%;
+            /* Match image width */
+            margin-left: auto;
+            /* Push right */
+            padding-right: 10px;
+        }
+
+        .founder-bio p {
+            margin-bottom: 15px;
+        }
+
+        /* CONTACT MINI */
+        .contact-mini {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 80px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .contact-col h5 {
+            color: #555;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .contact-col p {
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .founders-section {
+                flex-direction: column;
+            }
+
+            .founder-image-container {
+                height: 500px;
+            }
+
+            .founder-identity-box {
+                bottom: 20px;
+                right: 0;
+                width: auto;
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="back-nav">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+    <div class="page-container">
+
+        <!-- ABOUT HERO CAPTION LAYOUT (Updated Design) -->
+        <section class="about-hero-caption-section">
+            <div class="about-header-row">
+                <h1 class="big-section-title">ABOUT</h1>
+            </div>
+
+            <div class="about-hero-image-full">
+                <img src="about-hero.jpg" alt="Studio Arkatama Architecture">
+            </div>
+
+            <div class="about-caption-text">
+                <p>AT STUDIO ARKATAMA, WE BRING TOGETHER THE EXPERTISE OF <span class="highlight-orange">ARCHITECTS,
+                        ENGINEERS, AND LIGHTING DESIGNERS</span>, ENRICHED BY SIGNIFICANT MULTI-NATIONAL EXPERIENCE IN
+                    BOTH MANUFACTURING AND DESIGN INDUSTRIES.</p>
+            </div>
+        </section>
+
+        <!-- DETAILS SPLIT SECTION (Restored & Repositioned) -->
+        <section class="about-details-split">
+            <!-- Left: Image -->
+            <div class="details-image-col">
+                <div class="image-wrapper-vertical">
+                    <img src="about-hero.jpg" alt="Studio Arkatama details">
+                </div>
+            </div>
+
+            <!-- Right: Text Info -->
+            <div class="details-content-col">
+                <div class="info-block">
+                    <span class="info-label">STORY + SIGNIFICANCE</span>
+                    <p>THE NAME ARKATAMA IS ROOTED IN SANSKRIT, COMBINING TWO PROFOUND CONCEPTS:</p>
+                    <p><strong class="highlight-text">ARKA</strong> — THE SUN, THE PRIMORDIAL SOURCE OF LIGHT.<br>
+                        <strong class="highlight-text">TAMA</strong> — DARKNESS, THE REALM WHERE LIGHT FINDS ITS
+                        MEANING.
+                    </p>
+                    <p>TOGETHER, ARKATAMA EMBODIES THE ETERNAL DIALOGUE BETWEEN ILLUMINATION AND SHADOW. THE STUDIO IS
+                        ALSO AFFECTIONATELY REFERRED TO AS STUDIO AT, REPRESENTING BOTH THIS DUALITY AND THE INITIALS OF
+                        OUR FOUNDERS, AJAY AND THILAK.</p>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">MISSION + VISION</span>
+                    <p>OUR MISSION IS TO EXPLORE, SHARE, AND TRANSLATE INSPIRATION INTO EVERY PROJECT WE UNDERTAKE. WE
+                        BELIEVE THAT LIGHTING DESIGN IS NOT SIMPLY ABOUT ILLUMINATION, BUT ABOUT ORCHESTRATING THE
+                        DELICATE INTERPLAY BETWEEN LIGHT AND SHADOW — A POWERFUL MEDIUM THROUGH WHICH SPACES ARE SHAPED,
+                        ATMOSPHERES ARE DEFINED, AND EMOTIONS ARE EVOKED.</p>
+                    <p>WE SEE EACH PROJECT AS A CANVAS, WHERE BEAMS OF LIGHT AND POCKETS OF DARKNESS CONVERGE TO CREATE
+                        DYNAMIC ENVIRONMENTS THAT RESONATE WITH DEPTH AND MEANING.</p>
+                    <p>OUR VISION OF SUCCESS IS DEFINED NOT ONLY BY DESIGN EXCELLENCE BUT BY THE SENSE OF WONDER AND JOY
+                        REFLECTED IN THE EYES OF OUR CLIENTS. THROUGH THIS PURSUIT, STUDIO ARKATAMA ASPIRES TO
+                        ILLUMINATE SPACES IN WAYS THAT ARE TIMELESS, HUMAN-CENTERED, AND INSPIRING.</p>
+                </div>
+
+                <div class="info-block">
+                    <span class="info-label">STRENGTH + BELIEF</span>
+                    <p><strong>CONCEPTUAL INTEGRITY</strong> – EVERY DESIGN IS GUIDED BY CLARITY OF THOUGHT AND
+                        AUTHENTICITY OF PURPOSE.<br>
+                        <strong>TEAMWORK</strong> – COLLABORATION FUELS OUR CREATIVITY, BLENDING DIVERSE EXPERTISE INTO
+                        UNIFIED SOLUTIONS.<br>
+                        <strong>INGENIOUS</strong> – WE APPROACH CHALLENGES WITH INVENTIVE THINKING AND REFINED
+                        PRECISION.<br>
+                        <strong>DEDICATED</strong> – OUR COMMITMENT ENDURES FROM CONCEPT TO COMPLETION, ENSURING
+                        EXCELLENCE AT EVERY STEP.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS SECTION -->
+        <section class="process-section-wrapper">
+            <h1 class="big-section-title">PROCESS</h1>
+
+            <div class="process-list">
+                <!-- Step 1 -->
+                <div class="process-item">
+                    <div class="process-title-box">
+                        <h3>CONCEPT DESIGN</h3>
+                    </div>
+                    <div class="process-desc">
+                        <p>WE DEFINE THE PROJECT’S VISION — ESTABLISHING THE STRATEGY, NARRATIVE, AND ARTISTIC DIRECTION
+                            THAT WILL GUIDE EVERY PHASE OF DESIGN.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-item">
+                    <div class="process-title-box">
+                        <h3>SCHEMATIC DESIGN</h3>
+                    </div>
+                    <div class="process-desc">
+                        <p>THE CONCEPT EVOLVES INTO FORM. WE REFINE THE STORYTELLING, SCALE, AND SCOPE WHILE PROTOTYPING
+                            ELEMENTS THAT SHAPE THE OVERALL EXPERIENCE.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-item">
+                    <div class="process-title-box">
+                        <h3>DESIGN DEVELOPMENT</h3>
+                    </div>
+                    <div class="process-desc">
+                        <p>SCHEMATIC IDEAS ARE TRANSFORMED INTO DETAILED DOCUMENTATION. OUR MULTIDISCIPLINARY TEAM
+                            COLLABORATES TO CRAFT A FINAL DESIGN THAT IS BOTH CREATIVE AND TECHNICALLY SOUND.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-item">
+                    <div class="process-title-box">
+                        <h3>COMMISSIONING</h3>
+                    </div>
+                    <div class="process-desc">
+                        <p>CREATIVE AND TECHNICAL SOLUTIONS CONVERGE ON SITE, BRINGING THE DESIGN TO LIFE THROUGH
+                            PRECISE EXECUTION AND SEAMLESS INTEGRATION.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="process-item">
+                    <div class="process-title-box">
+                        <h3>OPERATION</h3>
+                    </div>
+                    <div class="process-desc">
+                        <p>WE ENSURE EVERY DETAIL FUNCTIONS FLAWLESSLY. LIGHTING IS PROGRAMMED TO ENHANCE THE NARRATIVE,
+                            EVOKE EMOTION, AND ALL DOCUMENTATION IS HANDED OVER FOR FUTURE USE.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOUNDERS -->
+        <section class="section-block">
+            <span class="section-label">The Founders</span>
+
+            <div class="founders-section">
+                <!-- AJAY -->
+                <div class="founder-col">
+                    <div class="founder-image-container">
+                        <div class="founder-image-clipper">
+                            <div class="founder-image"
+                                style="background-image: url('https://framerusercontent.com/images/QtQLLuedulMAGMySyD4ecerJk.webp?width=1080&height=1920'); background-color: #333;">
+                            </div>
+                        </div>
+
+                        <!-- Identity Box: In Image, Right Bottom -->
+                        <div class="founder-identity-box">
+                            <h2 class="founder-name">Ajay Aravind<br>Kolluri</h2>
+                            <span class="founder-role">Founder</span>
+                            <div class="founder-creds">
+                                B ARCH | RV COLLEGE OF ARCHITECTURE<br>
+                                M DES | POLITECNICO DI MILANO
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bio: Below Image -->
+                    <div class="founder-bio">
+                        <p>Ajay Aravind Kolluri is an architect and lighting designer based in Bangalore, India. From
+                            sketching objects to shaping real-world spaces, his curiosity drives his design.</p>
+                        <p>With experience across diverse architectural sectors, he discovered light as a powerful force
+                            influencing mood. At studio ARKATAMA, he combines international expertise with refined
+                            sensibility.</p>
+                    </div>
+                </div>
+
+                <!-- THILAK -->
+                <div class="founder-col">
+                    <div class="founder-image-container">
+                        <div class="founder-image-clipper">
+                            <div class="founder-image"
+                                style="background-image: url('https://framerusercontent.com/images/fu7NWdUdipWnMccsDBsf14mXmfQ.jpeg?width=760&height=1142'); background-color: #333;">
+                            </div>
+                        </div>
+
+                        <!-- Identity Box: In Image, Right Bottom -->
+                        <div class="founder-identity-box">
+                            <h2 class="founder-name">Thilak<br>Kumar</h2>
+                            <span class="founder-role">Co-Founder</span>
+                            <div class="founder-creds">
+                                B TECH | REVA UNIVERSITY<br>
+                                M DES | POLITECNICO DI MILANO
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bio: Below Image -->
+                    <div class="founder-bio">
+                        <p>Thilak’s relationship with light began in his family's outdoor lighting business, T-LITE. He
+                            blends technical engineering foundations with design specialization.</p>
+                        <p>Specializing in Lighting Design at Politecnico di Milano, he bridges innovation with
+                            functionality at studio ARKATAMA, bringing product design insight and international
+                            exposure.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section-block contact-mini">
+            <div class="contact-col">
+                <h5>ADDRESS</h5>
+                <p>31/1 FIRST FLOOR,<br>D.N. RAMAIAH LAYOUT, P.G HALLI,<br>SESHADRIPRAM, BENGALURU</p>
+            </div>
+            <div class="contact-col">
+                <h5>PHONE</h5>
+                <p>+91-7337379595<br>+91-7337379696</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="custom-cursor"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
